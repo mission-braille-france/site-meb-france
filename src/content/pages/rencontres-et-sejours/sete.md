@@ -2,6 +2,7 @@
 title: "Séjour à Sète"
 navTitle: "Séjour à Sète"
 description: "Des visites, des soirées musicales et des échanges sur la liberté au Centre du Lazaret."
+stayDate: "du 26 au 30 avril 2026"
 order: 10
 draft: true
 nav: false
@@ -10,7 +11,7 @@ source: "Compte rendu de Philippe Méau transmis par Corinne."
 
 Par Philippe Méau.
 
-Du 26 au 30 avril, nous étions 36, personnes aveugles et guides, à nous retrouver au [Centre du Lazaret à Sète](https://www.lazaretsete.com/village-vacances/). Les sorties culturelles nous ont permis de découvrir la région et de partager de bons moments au bord de la Méditerranée.
+Du 26 au 30 avril 2026, nous étions 36, personnes aveugles et guides, à nous retrouver au [Centre du Lazaret à Sète](https://www.lazaretsete.com/village-vacances/). Les sorties culturelles nous ont permis de découvrir la région et de partager de bons moments au bord de la Méditerranée.
 
 ## Des échanges sur la liberté
 
