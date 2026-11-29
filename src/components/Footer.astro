@@ -7,10 +7,19 @@ const hasContact = pages.some(page => page.slug === 'contact');
 <footer class="site-footer">
   <div class="footer-inner">
     <div><p class="footer-name">{siteName}</p><p>{subtitle}</p></div>
-    <nav aria-label="Pied de page"><ul>
-      <li><a href={withBase('/')}>Accueil</a></li>
-      {hasContact && <li><a href={withBase('/contact/')}>Contact</a></li>}
-      {pages.some(page => page.slug === 'brochure') && <li><a href={withBase('/brochure/')}>Brochure</a></li>}
-    </ul></nav>
+    <div>
+      <nav aria-label="Pied de page"><ul>
+        <li><a href={withBase('/')}>Accueil</a></li>
+        {hasContact && <li><a href={withBase('/contact/')}>Contact</a></li>}
+        {pages.some(page => page.slug === 'brochure') && <li><a href={withBase('/brochure/')}>Brochure</a></li>}
+      </ul></nav>
+      <nav id="nous-suivre" aria-labelledby="social-links-title">
+        <h2 id="social-links-title" class="footer-name">Nous suivre sur les réseaux</h2>
+        <ul>
+          <li><a href="https://www.facebook.com/MEBFrance/">MEB France sur Facebook</a></li>
+          <li><a href="https://www.instagram.com/mebfrance/">MEB France sur Instagram</a></li>
+        </ul>
+      </nav>
+    </div>
   </div>
 </footer>
