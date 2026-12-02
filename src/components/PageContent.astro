@@ -11,6 +11,8 @@ const { Content } = await page.render();
 const available = await visiblePages();
 const privacyPage = available.find(item => item.slug === privacyPageSlug);
 const isHome = page.slug === 'accueil';
+const newsletterPageSlug = 'lettre-d-information';
+const linkToNewsletterForm = page.slug === newsletterPageSlug && available.some(item => item.slug === 'accueil' && item.data.notice === 'newsletter');
 const contact = available.some(item => item.slug === 'contact');
 const contactActions: Partial<Record<string, string>> = {
   'devenir-benevole': 'Nous contacter pour rejoindre un groupe local',
@@ -35,6 +37,7 @@ const { title, lead, scripture } = page.data;
   {lead && <p class="lead">{lead}</p>}
 </div>
 <div class="prose">
+  {linkToNewsletterForm && <p><a class="button" href={withBase('/#inscription-newsletter')}>S’inscrire à la lettre d’information</a></p>}
   <Content />
   {reports.length > 0 && <section>
     <h2>Comptes rendus de nos séjours</h2>
@@ -48,7 +51,7 @@ const { title, lead, scripture } = page.data;
 </div>
 {isHome && <section class="discover">
   <h2>Découvrir notre association</h2>
-  <ul class="discover-list" role="list">{available.filter(item => item.data.nav && !['accueil', 'recevoir-la-bible', 'contact'].includes(item.slug)).map(item => <li>
+  <ul class="discover-list" role="list">{available.filter(item => item.data.nav && !['accueil', 'recevoir-la-bible', newsletterPageSlug, 'contact'].includes(item.slug)).map(item => <li>
     <h3><a href={withBase(pagePath(item.slug))}>{item.data.title}</a></h3>
     <p>{item.data.description}</p>
   </li>)}</ul>
@@ -77,6 +80,6 @@ const { title, lead, scripture } = page.data;
   </ul>
 </section>}
 {page.data.notice === 'brochure' && <p class="page-actions"><a href={withBase('/documents/brochure-meb-france.pdf')} download>Télécharger la brochure de MEB France (PDF, 4 pages, {documentSize('brochure')})</a></p>}
-{page.data.notice === 'newsletter' && <Newsletter privacyHref={privacyPage && withBase(pagePath(privacyPage.slug))} />}
+{isHome && page.data.notice === 'newsletter' && <Newsletter privacyHref={privacyPage && withBase(pagePath(privacyPage.slug))} />}
 {page.data.notice === 'contact' && <Bulletin kind="contact" />}
 {contact && contactAction && <div class="page-actions"><a class="button" href={withBase('/contact/')}>{contactAction}</a></div>}

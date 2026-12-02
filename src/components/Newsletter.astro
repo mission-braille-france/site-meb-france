@@ -11,7 +11,7 @@ const endpoint = 'https://bb9f7d13.sibforms.com/serve/MUIFALHgYGNyLVxzHa22Ez0Rhs
   <h2 id="newsletter-title">Gardons le lien</h2>
   <p class="lead">Recevez les nouvelles de MEB France.</p>
   <p>Inscrivez-vous à notre newsletter pour découvrir nos actualités, nos prochaines rencontres, nos séjours et les différentes façons de participer à la vie de l’association.</p>
-  <form id="inscription-newsletter" aria-labelledby="newsletter-title" method="post" action={demo ? '#inscription-newsletter' : endpoint} data-pagefind-ignore>
+  <form id="inscription-newsletter" aria-labelledby="newsletter-title" tabindex="-1" method="post" action={demo ? '#inscription-newsletter' : endpoint} data-pagefind-ignore>
     {demo && <p><strong>Aperçu de relecture.</strong> L’envoi est simulé.</p>}
     <div class="newsletter-field">
       <label for="newsletter-email">Votre adresse e-mail (requis)</label>
