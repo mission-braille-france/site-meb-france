@@ -2,7 +2,7 @@
 title: "Notre lettre d’information"
 navTitle: "Notre lettre d’information"
 description: "Recevez les nouvelles de MEB France."
-lead: "Recevez par e-mail nos actualités, les dates de nos prochaines rencontres et séjours, ainsi que les façons de participer à la vie de l’association."
+lead: "Recevez par e-mail nos actualités, les dates de nos prochaines rencontres et séjours, ainsi que les façons de participer à la vie de l’association. La lettre paraît une fois par trimestre."
 order: 4.75
 draft: false
 source: "Intitulé proposé pour le site et texte du formulaire d’inscription Brevo déjà publié."
