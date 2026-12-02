@@ -1,6 +1,6 @@
 ---
 import { formShell, documentSize } from '../lib/documents';
-import { review, visiblePages } from '../lib/content';
+import { deployed, review, visiblePages } from '../lib/content';
 import { withBase } from '../lib/url';
 interface Props { kind: 'adhesion' | 'don' | 'contact'; }
 const { kind } = Astro.props;
@@ -8,7 +8,6 @@ const id = kind === 'adhesion'
   ? (import.meta.env.MEB_ADHESION_FORM_ID || 'mdeglolb')
   : kind === 'don' ? (import.meta.env.MEB_DON_FORM_ID || 'mkjrvnao') : 'xkjrqjjp';
 const hasStatuts = (await visiblePages()).some(page => page.slug === 'statuts');
-const deployed = process.env.GITHUB_REPOSITORY === 'mission-braille-france/site-meb-france' && process.env.GITHUB_REF === 'refs/heads/main';
 const endpoint = (!review || deployed) && (kind === 'contact' || hasStatuts) && typeof id === 'string' && /^[a-zA-Z0-9]+$/.test(id) ? `https://formspree.io/f/${id}` : undefined;
 const links = {
   accueil: endpoint ? withBase('/') : '',

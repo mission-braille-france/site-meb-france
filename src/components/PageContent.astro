@@ -1,5 +1,6 @@
 ---
 import Bulletin from './Bulletin.astro';
+import Newsletter from './Newsletter.astro';
 import type { CollectionEntry } from 'astro:content';
 import { withBase } from '../lib/url';
 import { pagePath, visiblePages } from '../lib/content';
@@ -74,11 +75,6 @@ const { title, lead, scripture } = page.data;
   </ul>
 </section>}
 {page.data.notice === 'brochure' && <p class="page-actions"><a href={withBase('/documents/brochure-meb-france.pdf')} download>Télécharger la brochure de MEB France (PDF, 4 pages, {documentSize('brochure')})</a></p>}
-{page.data.notice === 'newsletter' && <section class="newsletter">
-  <h2>Gardons le lien</h2>
-  <p class="lead">Recevez les nouvelles de MEB France.</p>
-  <p>Inscrivez-vous à notre newsletter pour découvrir nos actualités, nos prochaines rencontres, nos séjours et les différentes façons de participer à la vie de l’association.</p>
-  <p class="pending-note" data-pagefind-ignore>L’inscription à la newsletter n’est pas encore disponible.</p>
-</section>}
+{page.data.notice === 'newsletter' && <Newsletter />}
 {page.data.notice === 'contact' && <Bulletin kind="contact" />}
 {contact && contactAction && <div class="page-actions"><a class="button" href={withBase('/contact/')}>{contactAction}</a></div>}

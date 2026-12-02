@@ -44,7 +44,7 @@ for (const file of files) {
     assert(next <= level + 1, `${relative}: saut de titre ${level} → ${next}`);
     level = next;
   });
-  $('input,select,textarea').each((_, el) => {
+  $('input:not([type="hidden"]),select,textarea').each((_, el) => {
     const id = $(el).attr('id');
     assert(id && $('label').toArray().some(label => $(label).attr('for') === id), `${relative}: champ sans libellé`);
   });
@@ -66,6 +66,18 @@ for (const file of files) {
 }
 for (const route of routes) {
   assert.equal(existsSync(path.join(directory, route, 'index.html')), isReview, `${route}: protection des brouillons`);
+}
+if (isReview) {
+  const $ = load(readFileSync(path.join(directory, 'index.html'), 'utf8'));
+  const newsletter = $('form#inscription-newsletter');
+  const deployed = process.env.GITHUB_REPOSITORY === 'mission-braille-france/site-meb-france' && process.env.GITHUB_REF === 'refs/heads/main';
+  assert.equal(newsletter.attr('method'), 'post', 'Newsletter : envoi en POST');
+  assert.match(newsletter.attr('action') ?? '', deployed ? /^https:\/\/[a-z\d]+\.sibforms\.com\/serve\// : /^#inscription-newsletter$/, 'Newsletter : destination de l’envoi');
+  assert.equal(newsletter.find('input[type="email"][name="EMAIL"][required]').length, 1, 'Newsletter : adresse obligatoire');
+  assert.equal(newsletter.find('input[type="checkbox"][name="OPT_IN"][value="1"][required]:not([checked])').length, 1, 'Newsletter : accord explicite');
+  assert.equal(newsletter.find('input[name="email_address_check"]').length, 1, 'Newsletter : champ anti-robot Brevo');
+  assert.equal(newsletter.find('input[name="locale"]').attr('value'), 'fr');
+  assert.equal(newsletter.find('input[name="html_type"]').attr('value'), 'simple');
 }
 if (!isReview) {
   assert(!existsSync(path.join(directory, 'documents')), 'Documents brouillons accessibles');

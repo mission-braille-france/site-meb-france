@@ -311,7 +311,6 @@ main { padding-block: 1.5rem 5rem; min-height: 50vh; }
 .partner-block h2, .partner-block p:last-child { margin: 0; }
 .newsletter { background: var(--color-tint); padding: 2rem; margin-top: 4rem; max-width: 54rem; border-inline-start: .5rem solid var(--color-accent-rule); border-block-end: .25rem solid var(--color-accent-rule); }
 .newsletter h2 { margin-top: 0; }
-.pending-note { font-size: .95rem; font-weight: 600; }
 .pending-block { border-left: 3px solid var(--color-control-border); padding: 1rem 1.5rem; margin-top: 2rem; max-width: 47rem; }
 .pending-block h2 { margin-top: 0; font-size: 1.3rem; }
 .pending-block p:last-child { margin-bottom: 0; }

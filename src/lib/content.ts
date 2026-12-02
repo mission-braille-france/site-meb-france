@@ -1,6 +1,7 @@
 import { getCollection } from 'astro:content';
 
 export const review = __MEB_REVIEW__;
+export const deployed = process.env.GITHUB_REPOSITORY === 'mission-braille-france/site-meb-france' && process.env.GITHUB_REF === 'refs/heads/main';
 export const siteName = 'MEB France';
 export const subtitle = 'Mission évangélique braille France';
 export async function visiblePages() {

@@ -1,0 +1,53 @@
+---
+import { deployed, review } from '../lib/content';
+
+const demo = review && !deployed;
+// URL publique issue de l’export « HTML simple » du formulaire Brevo.
+const endpoint = 'https://bb9f7d13.sibforms.com/serve/MUIFALHgYGNyLVxzHa22Ez0RhsJiLNQsJ-2utsX5QXx-AO-50dN9EJR5znsqjUXOSxwDdWLDeQgBI8VZiXFhNSw0HR2vWPYRqeIL7POFMlKUWarauidu-NP2Eat4ZOKcwb9nIBHLlCfcppHJWXmO3umIrZ7LDdySGbcbsH5C2GAaFaMiFYy_wSwRuas_avmKTsV8Q_Z0MXFE31N-Xg==';
+---
+<section class="newsletter">
+  <h2 id="newsletter-title">Gardons le lien</h2>
+  <p class="lead">Recevez les nouvelles de MEB France.</p>
+  <p>Inscrivez-vous à notre newsletter pour découvrir nos actualités, nos prochaines rencontres, nos séjours et les différentes façons de participer à la vie de l’association.</p>
+  <form id="inscription-newsletter" aria-labelledby="newsletter-title" method="post" action={demo ? '#inscription-newsletter' : endpoint} data-pagefind-ignore>
+    {demo && <p><strong>Aperçu de relecture.</strong> L’envoi est simulé.</p>}
+    <div class="newsletter-field">
+      <label for="newsletter-email">Votre adresse e-mail (requis)</label>
+      <p class="newsletter-hint" id="newsletter-email-hint">Vous recevrez un e-mail avec un lien pour confirmer votre inscription.</p>
+      <input id="newsletter-email" name="EMAIL" type="email" autocomplete="email" spellcheck="false" aria-describedby="newsletter-email-hint" required />
+    </div>
+    <div class="newsletter-consent">
+      <input id="newsletter-consent" name="OPT_IN" type="checkbox" value="1" aria-describedby="newsletter-unsubscribe" required />
+      <label for="newsletter-consent">J’accepte de recevoir la lettre d’information de la MEB France par e-mail (requis).</label>
+    </div>
+    <p class="newsletter-hint" id="newsletter-unsubscribe">Vous pouvez vous désinscrire à tout moment grâce au lien présent dans chaque lettre.</p>
+    <p class="newsletter-hint">Votre adresse e-mail est transmise à Brevo pour gérer votre inscription et envoyer la lettre d’information. Consultez la <a href="https://www.brevo.com/fr/legal/privacypolicy/" target="_blank" rel="noopener noreferrer">politique de confidentialité de Brevo (nouvelle fenêtre)</a>.</p>
+    <div hidden>
+      <label for="newsletter-email-check">Laissez ce champ vide</label>
+      <input id="newsletter-email-check" name="email_address_check" type="text" autocomplete="off" tabindex="-1" />
+    </div>
+    <input type="hidden" name="locale" value="fr" />
+    <input type="hidden" name="html_type" value="simple" />
+    <button class="button" type="submit">M’inscrire à la newsletter</button>
+    {demo && <p id="newsletter-test-result" tabindex="-1" hidden>Simulation réussie. En ligne, vous recevrez un e-mail pour confirmer votre inscription.</p>}
+  </form>
+  {demo && <script is:inline>
+    document.getElementById('inscription-newsletter').addEventListener('submit', event => {
+      event.preventDefault();
+      const result = document.getElementById('newsletter-test-result');
+      result.hidden = false;
+      result.focus();
+    });
+  </script>}
+</section>
+
+<style>
+  .newsletter-field { margin-block: 1.25rem; }
+  .newsletter-field label { display: block; }
+  .newsletter-field input { width: 100%; max-inline-size: 31rem; min-block-size: 3rem; }
+  .newsletter-consent { display: flex; align-items: flex-start; gap: .75rem; }
+  .newsletter-consent input { flex: none; inline-size: 1.3rem; block-size: 1.3rem; min-block-size: 0; padding: 0; margin: .25em 0 0; accent-color: var(--color-link); }
+  .newsletter-consent label { min-block-size: 2.75rem; font-weight: 400; }
+  .newsletter-hint { color: var(--color-muted); margin-block: .4rem .8rem; }
+  .newsletter .button { max-inline-size: 100%; min-block-size: 3rem; overflow-wrap: anywhere; }
+</style>
