@@ -1,8 +1,9 @@
 ---
 import { withBase } from '../lib/url';
-import { siteName, subtitle, visiblePages } from '../lib/content';
+import { pagePath, privacyPageSlug, siteName, subtitle, visiblePages } from '../lib/content';
 const pages = await visiblePages();
 const hasContact = pages.some(page => page.slug === 'contact');
+const hasPrivacyPage = pages.some(page => page.slug === privacyPageSlug);
 ---
 <footer class="site-footer">
   <div class="footer-inner">
@@ -12,6 +13,7 @@ const hasContact = pages.some(page => page.slug === 'contact');
         <li><a href={withBase('/')}>Accueil</a></li>
         {hasContact && <li><a href={withBase('/contact/')}>Contact</a></li>}
         {pages.some(page => page.slug === 'brochure') && <li><a href={withBase('/brochure/')}>Brochure</a></li>}
+        {hasPrivacyPage && <li><a href={withBase(pagePath(privacyPageSlug))}>Politique de confidentialité</a></li>}
       </ul></nav>
       <nav id="nous-suivre" aria-labelledby="social-links-title">
         <h2 id="social-links-title" class="footer-name">Nous suivre sur les réseaux</h2>

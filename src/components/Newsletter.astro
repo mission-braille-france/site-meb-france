@@ -1,6 +1,8 @@
 ---
 import { deployed, review } from '../lib/content';
 
+interface Props { privacyHref?: string; }
+const { privacyHref } = Astro.props;
 const demo = review && !deployed;
 // URL publique issue de l’export « HTML simple » du formulaire Brevo.
 const endpoint = 'https://bb9f7d13.sibforms.com/serve/MUIFALHgYGNyLVxzHa22Ez0RhsJiLNQsJ-2utsX5QXx-AO-50dN9EJR5znsqjUXOSxwDdWLDeQgBI8VZiXFhNSw0HR2vWPYRqeIL7POFMlKUWarauidu-NP2Eat4ZOKcwb9nIBHLlCfcppHJWXmO3umIrZ7LDdySGbcbsH5C2GAaFaMiFYy_wSwRuas_avmKTsV8Q_Z0MXFE31N-Xg==';
@@ -21,7 +23,9 @@ const endpoint = 'https://bb9f7d13.sibforms.com/serve/MUIFALHgYGNyLVxzHa22Ez0Rhs
       <label for="newsletter-consent">J’accepte de recevoir la lettre d’information de la MEB France par e-mail (requis).</label>
     </div>
     <p class="newsletter-hint" id="newsletter-unsubscribe">Vous pouvez vous désinscrire à tout moment grâce au lien présent dans chaque lettre.</p>
-    <p class="newsletter-hint">Votre adresse e-mail est transmise à Brevo pour gérer votre inscription et envoyer la lettre d’information. Consultez la <a href="https://www.brevo.com/fr/legal/privacypolicy/" target="_blank" rel="noopener noreferrer">politique de confidentialité de Brevo (nouvelle fenêtre)</a>.</p>
+    {privacyHref
+      ? <p class="newsletter-hint">La MEB France utilise votre adresse e-mail pour vous envoyer sa lettre d’information. Consultez la page <a href={privacyHref}>Politique de confidentialité</a>.</p>
+      : <p class="newsletter-hint">Votre adresse e-mail est transmise à Brevo pour gérer votre inscription et envoyer la lettre d’information. Consultez la <a href="https://www.brevo.com/fr/legal/privacypolicy/" target="_blank" rel="noopener noreferrer">politique de confidentialité de Brevo (nouvelle fenêtre)</a>.</p>}
     <div hidden>
       <label for="newsletter-email-check">Laissez ce champ vide</label>
       <input id="newsletter-email-check" name="email_address_check" type="text" autocomplete="off" tabindex="-1" />

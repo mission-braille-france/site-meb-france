@@ -3,18 +3,20 @@ import Bulletin from './Bulletin.astro';
 import Newsletter from './Newsletter.astro';
 import type { CollectionEntry } from 'astro:content';
 import { withBase } from '../lib/url';
-import { pagePath, visiblePages } from '../lib/content';
+import { pagePath, privacyPageSlug, visiblePages } from '../lib/content';
 import { documentSize } from '../lib/documents';
 interface Props { page: CollectionEntry<'pages'>; }
 const { page } = Astro.props;
 const { Content } = await page.render();
 const available = await visiblePages();
+const privacyPage = available.find(item => item.slug === privacyPageSlug);
 const isHome = page.slug === 'accueil';
 const contact = available.some(item => item.slug === 'contact');
 const contactActions: Partial<Record<string, string>> = {
   'devenir-benevole': 'Nous contacter pour rejoindre un groupe local',
   'sensibiliser-les-eglises': 'Nous contacter pour une intervention',
-  'recevoir-la-bible': 'Nous contacter au sujet d’une commande de Bible'
+  'recevoir-la-bible': 'Nous contacter au sujet d’une commande de Bible',
+  [privacyPageSlug]: 'Écrire à la MEB France au sujet de vos données'
 };
 const contactAction = contactActions[page.slug];
 const activitiesSlug = 'rencontres-et-sejours';
@@ -75,6 +77,6 @@ const { title, lead, scripture } = page.data;
   </ul>
 </section>}
 {page.data.notice === 'brochure' && <p class="page-actions"><a href={withBase('/documents/brochure-meb-france.pdf')} download>Télécharger la brochure de MEB France (PDF, 4 pages, {documentSize('brochure')})</a></p>}
-{page.data.notice === 'newsletter' && <Newsletter />}
+{page.data.notice === 'newsletter' && <Newsletter privacyHref={privacyPage && withBase(pagePath(privacyPage.slug))} />}
 {page.data.notice === 'contact' && <Bulletin kind="contact" />}
 {contact && contactAction && <div class="page-actions"><a class="button" href={withBase('/contact/')}>{contactAction}</a></div>}
