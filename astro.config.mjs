@@ -7,7 +7,8 @@ const site = 'https://meb-france.org';
 const excludedFromSitemap = [
   '/recherche/',
   '/lettre-d-information/confirmer/',
-  '/lettre-d-information/inscription-confirmee/'
+  '/lettre-d-information/inscription-confirmee/',
+  '/lettre-d-information/desinscription-confirmee/'
 ];
 export default defineConfig({
   site,

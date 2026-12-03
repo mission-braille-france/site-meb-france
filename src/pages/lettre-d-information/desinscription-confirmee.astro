@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { withBase } from '../../lib/url';
+
+const title = 'Désinscription confirmée';
+const message = 'Votre désinscription de la lettre d’information de la MEB France est confirmée.';
+---
+<Base title={title} description={message} searchable={false}>
+  <div class="page-heading">
+    <h1>{title}</h1>
+  </div>
+  <div class="prose">
+    <p id="confirmation-message" tabindex="-1">{message}</p>
+    <p><a href={withBase('/lettre-d-information/')}>Revenir à la lettre d’information</a></p>
+  </div>
+</Base>
+<script src="../../scripts/confirmation-focus.js"></script>
