@@ -14,7 +14,7 @@ Les statuts ont leur propre page, liée depuis les bulletins. La version fournie
 
 ## Lettre d’information
 
-Au début de chaque session consacrée à la newsletter, lire le [guide de la lettre d’information](docs/newsletter.md). Préparer un aperçu rendu à partir du texte fourni. Présenter le nom de la liste « Newsletter MEB France » (n° 3) et le nombre de destinataires, sans afficher leurs adresses. Attendre l’accord explicite de Sofian ou de Corinne pour la version et l’envoi prévus, puis utiliser le workflow manuel Brevo. Après confirmation de l’envoi, archiver le numéro sur le site, publier sur `main` et vérifier la page publique.
+Au début de chaque session consacrée à la newsletter, lire le [guide de la lettre d’information](docs/newsletter.md). Dans Brevo, renseigner l’identifiant de l’expéditeur actif et le nom affiché « Association MEB France », puis vérifier ce nom et l’adresse d’envoi dans le brouillon enregistré. Afficher par défaut l’aperçu rendu directement dans le chat, avec le texte intégral en Markdown pour la lecture au lecteur d’écran et le lien du brouillon Brevo. Présenter le nom de la liste « Newsletter MEB France » (n° 3) et le nombre de destinataires, sans afficher leurs adresses. Attendre l’accord explicite de Sofian ou de Corinne pour la version et l’envoi prévus, puis utiliser le workflow manuel Brevo. Après confirmation de l’envoi, archiver le numéro sur le site, publier sur `main` et vérifier la page publique.
 
 ## Développement et accessibilité
 

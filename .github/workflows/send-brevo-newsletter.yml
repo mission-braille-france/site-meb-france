@@ -83,6 +83,10 @@ jobs:
           if recipients.get("lists") != [3] or recipients.get("segments") or recipients.get("contacts"):
               raise SystemExit("Envoi refusé : les destinataires doivent correspondre à la liste Newsletter MEB France.")
 
+          sender = campaign.get("sender") or {}
+          if sender.get("name") != "Association MEB France" or sender.get("email") != "contact@meb-france.org":
+              raise SystemExit("Envoi refusé : le brouillon doit afficher Association MEB France comme expéditeur, avec l’adresse contact@meb-france.org.")
+
           fields = ("id", "modifiedAt", "subject", "htmlContent", "sender", "replyTo", "recipients")
           payload = {field: campaign.get(field) for field in fields}
           fingerprint = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()

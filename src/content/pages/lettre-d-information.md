@@ -10,5 +10,6 @@ source: "Intitulé proposé pour le site et texte du formulaire d’inscription 
 
 ## Anciens numéros
 
+- [Décembre 2026, lettre de test](/lettre-d-information/decembre-2026/)
 - [Octobre 2026, deuxième numéro](/lettre-d-information/octobre-2026/)
 - [Juillet 2026, premier numéro](/lettre-d-information/juillet-2026/)
