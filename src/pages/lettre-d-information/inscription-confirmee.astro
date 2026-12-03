@@ -7,10 +7,11 @@ const message = 'Merci de votre inscription. Vous recevrez désormais la lettre 
 ---
 <Base title={title} description={message} searchable={false}>
   <div class="page-heading">
-    <h1 tabindex="-1" autofocus aria-describedby="confirmation-message">{title}</h1>
+    <h1>{title}</h1>
   </div>
   <div class="prose">
-    <p id="confirmation-message">{message}</p>
+    <p id="confirmation-message" tabindex="-1">{message}</p>
     <p><a href={withBase('/lettre-d-information/')}>Revenir à la lettre d’information</a></p>
   </div>
 </Base>
+<script src="../../scripts/confirmation-focus.js"></script>
