@@ -4,10 +4,11 @@ import { rehypeExternalLinks } from './src/lib/rehype-external-links.mjs';
 
 const review = process.env.MEB_REVIEW === 'true';
 const site = 'https://meb-france.org';
+const excludedFromSitemap = ['/recherche/', '/lettre-d-information/confirmer/'];
 export default defineConfig({
   site,
   trailingSlash: 'always',
-  integrations: review ? [] : [sitemap({ filter: url => !url.endsWith('/recherche/') })],
+  integrations: review ? [] : [sitemap({ filter: url => !excludedFromSitemap.includes(new URL(url).pathname) })],
   markdown: { rehypePlugins: [[rehypeExternalLinks, { site }]] },
   vite: { define: { __MEB_REVIEW__: JSON.stringify(review) } }
 });

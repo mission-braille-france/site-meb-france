@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import { withBase } from '../../lib/url';
+
+const title = 'Confirmez votre inscription';
+const instruction = 'Vérifiez votre boîte de réception et cliquez sur le lien reçu par e-mail pour confirmer votre inscription.';
+---
+<Base title={title} description={instruction} searchable={false}>
+  <div class="page-heading">
+    <h1>{title}</h1>
+  </div>
+  <div class="prose">
+    <p>{instruction}</p>
+    <p><a href={withBase('/lettre-d-information/')}>Revenir à la lettre d’information</a></p>
+  </div>
+</Base>
