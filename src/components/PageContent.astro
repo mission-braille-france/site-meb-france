@@ -23,7 +23,10 @@ const contactActions: Partial<Record<string, string>> = {
 const contactAction = contactActions[page.slug];
 const activitiesSlug = 'rencontres-et-sejours';
 const reportPrefix = `${activitiesSlug}/`;
-const reports = page.slug === activitiesSlug ? available.filter(item => item.slug.startsWith(reportPrefix)) : [];
+const isActivitiesPage = page.slug === activitiesSlug;
+const reports = available.filter(item =>
+  item.slug.startsWith(reportPrefix) && (isActivitiesPage || page.data.relatedStays?.includes(item.slug))
+);
 const activities = page.slug.startsWith(reportPrefix) && available.find(item => item.slug === activitiesSlug);
 const { title, lead, scripture } = page.data;
 ---
@@ -40,7 +43,7 @@ const { title, lead, scripture } = page.data;
   {linkToNewsletterForm && <p><a class="button" href={withBase('/#inscription-newsletter')}>S’inscrire à la lettre d’information</a></p>}
   <Content />
   {reports.length > 0 && <section>
-    <h2>Comptes rendus de nos séjours</h2>
+    <h2>{isActivitiesPage ? 'Comptes rendus de nos séjours' : 'Séjours cités dans cette lettre'}</h2>
     <ul>{reports.map(report => {
       const { title, stayDate } = report.data;
       const label = stayDate ? `${title} (${stayDate})` : title;

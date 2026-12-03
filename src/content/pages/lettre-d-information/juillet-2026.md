@@ -6,6 +6,8 @@ lead: "Premier numéro de la lettre d’information de la MEB France."
 order: 11
 draft: false
 nav: false
+relatedStays:
+  - rencontres-et-sejours/sete
 source: "Premier numéro de la lettre de la MEB France, transmis en deux parties pour les archives du site."
 ---
 
