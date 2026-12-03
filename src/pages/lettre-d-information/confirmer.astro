@@ -7,10 +7,10 @@ const instruction = 'Vérifiez votre boîte de réception et cliquez sur le lien
 ---
 <Base title={title} description={instruction} searchable={false}>
   <div class="page-heading">
-    <h1>{title}</h1>
+    <h1 tabindex="-1" autofocus aria-describedby="confirmation-message">{title}</h1>
   </div>
   <div class="prose">
-    <p>{instruction}</p>
+    <p id="confirmation-message">{instruction}</p>
     <p><a href={withBase('/lettre-d-information/')}>Revenir à la lettre d’information</a></p>
   </div>
 </Base>
