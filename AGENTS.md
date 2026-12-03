@@ -12,6 +12,10 @@ Les bulletins de don et d’adhésion transmettent les réponses via Formspree a
 
 Les statuts ont leur propre page, liée depuis les bulletins. La version fournie comporte des mentions à compléter et reste à valider par l’association. La brochure et le RIB sont téléchargeables en PDF.
 
+## Envoi de la lettre d’information
+
+Préparer la campagne Brevo pour la liste « Newsletter MEB France » (n° 3). Avant l’envoi, vérifier le brouillon avec le workflow manuel « Envoyer la lettre MEB France », en laissant l’empreinte vide. Présenter dans le chat le brouillon, son objet et ses destinataires et attendre l’accord explicite de Sofian ou de Corinne pour cet envoi précis. Après cet accord, lancer le même workflow avec l’identifiant et l’empreinte obtenue avant l’accord. Contrôler le statut de la campagne dans Brevo. Si le brouillon change, refaire la vérification et demander une nouvelle validation. Si une tentative d’envoi ne reçoit pas de réponse, vérifier le statut avant toute nouvelle tentative.
+
 ## Développement et accessibilité
 
 Astro 4 génère un site statique. Les pages Markdown sont dans `src/content/pages/` et leur schéma est dans `src/content/config.ts`. La mise en page se trouve dans `src/layouts/Base.astro` et `src/styles/global.css`. Pagefind est indexé à la construction. L’aperçu ZIP possède une recherche hors ligne.

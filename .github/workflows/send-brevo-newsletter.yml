@@ -1,0 +1,100 @@
+name: Envoyer la lettre MEB France
+
+on:
+  workflow_dispatch:
+    inputs:
+      campaign_id:
+        description: Identifiant de la campagne Brevo
+        required: true
+        type: string
+      approved_fingerprint:
+        description: Empreinte du brouillon approuvé (laisser vide pour vérifier sans envoyer)
+        required: false
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: meb-newsletter-send
+  cancel-in-progress: false
+
+jobs:
+  newsletter:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: newsletter
+    timeout-minutes: 2
+    steps:
+      - name: Vérifier le brouillon ou demander son envoi
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          CAMPAIGN_ID: ${{ inputs.campaign_id }}
+          APPROVED_FINGERPRINT: ${{ inputs.approved_fingerprint }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          from urllib.error import HTTPError, URLError
+          from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+          class RejectRedirects(HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+          campaign_id = os.environ["CAMPAIGN_ID"]
+          approved = os.environ["APPROVED_FINGERPRINT"]
+          key = os.environ["BREVO_API_KEY"]
+
+          if not re.fullmatch(r"[1-9][0-9]{0,15}", campaign_id):
+              raise SystemExit("Identifiant de campagne invalide.")
+          if approved and not re.fullmatch(r"[0-9a-f]{64}", approved):
+              raise SystemExit("Empreinte invalide.")
+          if not key:
+              raise SystemExit("Le secret BREVO_API_KEY est absent dans l’environnement newsletter.")
+
+          opener = build_opener(RejectRedirects())
+          url = f"https://api.brevo.com/v3/emailCampaigns/{campaign_id}"
+          headers = {"api-key": key, "Accept": "application/json"}
+
+          def request(target, method):
+              try:
+                  return opener.open(Request(target, headers=headers, method=method), timeout=20)
+              except HTTPError as error:
+                  raise SystemExit(f"Brevo a refusé la requête {method} (HTTP {error.code}).") from None
+              except (URLError, TimeoutError):
+                  raise SystemExit(f"Réponse Brevo indisponible pour {method}. Vérifier le statut de la campagne avant toute nouvelle tentative.") from None
+
+          with request(url, "GET") as response:
+              campaign = json.load(response)
+
+          if campaign.get("id") != int(campaign_id):
+              raise SystemExit("La campagne retournée ne correspond pas à l’identifiant demandé.")
+
+          if campaign.get("status") != "draft":
+              if not approved:
+                  print("Lecture réussie. Envoi impossible : cette campagne n’est plus un brouillon.")
+                  raise SystemExit(0)
+              raise SystemExit("Envoi refusé : cette campagne n’est plus un brouillon.")
+
+          recipients = campaign.get("recipients") or {}
+          if recipients.get("lists") != [3] or recipients.get("segments") or recipients.get("contacts"):
+              raise SystemExit("Envoi refusé : les destinataires doivent correspondre à la liste Newsletter MEB France.")
+
+          fields = ("id", "modifiedAt", "subject", "htmlContent", "sender", "replyTo", "recipients")
+          payload = {field: campaign.get(field) for field in fields}
+          fingerprint = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+
+          if not approved:
+              print(f"Brouillon vérifié sans envoi. Empreinte : {fingerprint}")
+              raise SystemExit(0)
+          if approved != fingerprint:
+              raise SystemExit("Envoi refusé : le brouillon a changé depuis sa vérification.")
+
+          with request(f"{url}/sendNow", "POST") as response:
+              if response.status != 204:
+                  raise SystemExit(f"Réponse inattendue de Brevo (HTTP {response.status}). Vérifier le statut avant toute nouvelle tentative.")
+          print("Brevo a accepté la demande d’envoi. Vérifier le statut de la campagne pour suivre la diffusion.")
+          PY
