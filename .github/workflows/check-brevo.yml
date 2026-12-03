@@ -1,0 +1,39 @@
+name: Vérifier la connexion Brevo
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: newsletter
+    timeout-minutes: 2
+    steps:
+      - name: Lire les campagnes Brevo
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+        run: |
+          if [ -z "$BREVO_API_KEY" ]; then
+            echo "::error::Le secret BREVO_API_KEY est absent dans l’environnement newsletter."
+            exit 1
+          fi
+
+          response=$(mktemp)
+          trap 'rm -f "$response"' EXIT
+          status=$(curl --silent --show-error --max-time 20 \
+            --output "$response" --write-out '%{http_code}' \
+            --header "api-key: $BREVO_API_KEY" \
+            'https://api.brevo.com/v3/emailCampaigns?limit=1&excludeHtmlContent=true')
+
+          if [ "$status" = 200 ]; then
+            echo "La lecture des campagnes Brevo a réussi (HTTP 200)."
+          elif grep -Eiq 'unrecogni[sz]ed ip|unknown ip|ip address.{0,80}(not (authori[sz]ed|allowed)|blocked)' "$response"; then
+            echo "::error::Brevo bloque l’adresse IP de l’exécuteur GitHub Actions (HTTP $status)."
+            exit 1
+          else
+            echo "::error::Brevo a refusé la lecture des campagnes (HTTP $status)."
+            exit 1
+          fi
