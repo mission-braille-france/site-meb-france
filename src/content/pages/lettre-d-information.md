@@ -7,3 +7,7 @@ order: 4.75
 draft: false
 source: "Intitulé proposé pour le site et texte du formulaire d’inscription Brevo déjà publié."
 ---
+
+## Anciens numéros
+
+- [Juillet 2026, premier numéro](/lettre-d-information/juillet-2026/)
