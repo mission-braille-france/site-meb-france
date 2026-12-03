@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import { withBase } from '../../lib/url';
+
+const title = 'Inscription confirmée';
+const message = 'Merci de votre inscription. Vous recevrez désormais la lettre d’information de la MEB France par e-mail.';
+---
+<Base title={title} description={message} searchable={false}>
+  <div class="page-heading">
+    <h1>{title}</h1>
+  </div>
+  <div class="prose">
+    <p>{message}</p>
+    <p><a href={withBase('/lettre-d-information/')}>Revenir à la lettre d’information</a></p>
+  </div>
+</Base>

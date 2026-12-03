@@ -4,7 +4,11 @@ import { rehypeExternalLinks } from './src/lib/rehype-external-links.mjs';
 
 const review = process.env.MEB_REVIEW === 'true';
 const site = 'https://meb-france.org';
-const excludedFromSitemap = ['/recherche/', '/lettre-d-information/confirmer/'];
+const excludedFromSitemap = [
+  '/recherche/',
+  '/lettre-d-information/confirmer/',
+  '/lettre-d-information/inscription-confirmee/'
+];
 export default defineConfig({
   site,
   trailingSlash: 'always',
