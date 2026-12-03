@@ -11,3 +11,5 @@ Le code est sur `main` dans le dépôt public `mission-braille-france/site-meb-f
 - `pnpm run build` construit la version qui exclut les contenus en brouillon. Le workflow choisit cette construction si `MEB_PUBLICATION_MODE=production`.
 
 Sur le site public, les bulletins d’adhésion et de don sont transmis via Formspree après relecture. Le formulaire de contact permet l’envoi direct. Les bulletins ne déclenchent ni paiement ni prélèvement. Les essais locaux et automatisés utilisent des envois simulés. Voir [`.env.example`](.env.example) pour les paramètres des bulletins.
+
+Le [guide de la lettre d’information](docs/newsletter.md) décrit les réglages Brevo et le parcours de rédaction, d’envoi et d’archivage.
