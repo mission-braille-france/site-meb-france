@@ -86,6 +86,8 @@ jobs:
           sender = campaign.get("sender") or {}
           if sender.get("name") != "Association MEB France" or sender.get("email") != "contact@meb-france.org":
               raise SystemExit("Envoi refusé : le brouillon doit afficher Association MEB France comme expéditeur, avec l’adresse contact@meb-france.org.")
+          if campaign.get("replyTo") != "contact@meb-france.org":
+              raise SystemExit("Envoi refusé : l’adresse de réponse doit être contact@meb-france.org.")
 
           fields = ("id", "modifiedAt", "subject", "htmlContent", "sender", "replyTo", "recipients")
           payload = {field: campaign.get(field) for field in fields}
