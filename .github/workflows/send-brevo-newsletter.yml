@@ -80,8 +80,18 @@ jobs:
               raise SystemExit("Envoi refusé : cette campagne n’est plus un brouillon.")
 
           recipients = campaign.get("recipients") or {}
-          if recipients.get("lists") != [3] or recipients.get("segments") or recipients.get("contacts"):
-              raise SystemExit("Envoi refusé : les destinataires doivent correspondre à la liste Newsletter MEB France.")
+          allowed_lists = {
+              "11": [3, 4],  # Noël 2026 : audience exceptionnelle dédoublonnée
+          }
+          expected_lists = allowed_lists.get(campaign_id, [3])
+          if (
+              recipients.get("lists") != expected_lists
+              or recipients.get("segments")
+              or recipients.get("contacts")
+          ):
+              raise SystemExit(
+                  "Envoi refusé : l’audience de la campagne ne correspond pas à l’audience autorisée."
+              )
 
           sender = campaign.get("sender") or {}
           if sender.get("name") != "Association MEB France" or sender.get("email") != "contact@meb-france.org":
