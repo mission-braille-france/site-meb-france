@@ -27,3 +27,12 @@ Le panneau « Réglages d’affichage » propose le thème de l’appareil, les 
 Vérifier avec `pnpm run check`, `pnpm run build:review` et `node scripts/verify.mjs --review`. Les contrôles automatisés couvrent la structure, les liens, les contrastes, la recherche et les bulletins simulés. Pour un changement d’affichage, tester aussi le clavier et la mise en page à 320 pixels de large avec le texte à 200 % et l’espacement « Très aéré ». Les essais complets avec un lecteur d’écran restent à confirmer par Sofian et Corinne.
 
 Faire valider les contenus par l’association avant de lever leur statut de brouillon. Le dépôt est public. Ne pas y ajouter de secrets ni de données privées. Pour une modification du site publiée sur `main`, contrôler le déploiement GitHub Actions et le résultat à l’adresse publique.
+
+
+## Audience des newsletters
+
+Le groupe destinataire doit être indiqué explicitement pour chaque newsletter avant sa préparation et son envoi. Ne pas déduire le groupe à partir d’un envoi précédent.
+
+Pour l’envoi exceptionnel de Noël 2026, l’audience est l’union dédoublonnée des listes Brevo « groupe de prière » (ID 4) et « Newsletter MEB France » (ID 3). Chaque adresse ne doit recevoir le message qu’une seule fois.
+
+Les lettres régulières et les lettres de test utilisent uniquement la liste explicitement demandée. Si aucun groupe n’est indiqué, demander une précision avant de préparer l’envoi.
