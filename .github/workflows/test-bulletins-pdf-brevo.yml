@@ -1,0 +1,117 @@
+name: Essai des bulletins PDF par Brevo
+on:
+  workflow_dispatch:
+    inputs:
+      send_test:
+        description: Confirmer l’envoi à l’adresse de test configurée
+        type: boolean
+        default: false
+permissions: {}
+concurrency:
+  group: meb-bulletins-pdf-test
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Générer les PDF fictifs et éventuellement envoyer le test
+        env:
+          SEND_TEST: ${{ inputs.send_test }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          TEST_BULLETINS_RECIPIENT: ${{ secrets.TEST_BULLETINS_RECIPIENT }}
+        run: |
+          args=()
+          if [ "$SEND_TEST" != true ]; then args+=(--dry-run); fi
+          python3 - "${args[@]}" <<'PY'
+          import base64
+          import json
+          import os
+          import pathlib
+          import re
+          import sys
+          import urllib.error
+          import urllib.request
+          
+          def pdf(title, fields):
+              def txt(x, y, size, value, bold=False):
+                  data = value.encode("cp1252").hex()
+                  return f"BT /{'B' if bold else 'R'} {size} Tf 1 0 0 1 {x} {y} Tm <{data}> Tj ET"
+              lines = [
+                  txt(50, 785, 13, "MISSION ÉVANGÉLIQUE BRAILLE FRANCE", True),
+                  txt(50, 743, 23, title, True),
+                  txt(50, 714, 11, "DOCUMENT FICTIF - ESSAI TECHNIQUE", True),
+                  "0.5 w 50 694 m 545 694 l S"
+              ]
+              for n, (label, value) in enumerate(fields):
+                  y = 665 - 51 * n
+                  lines += [txt(50, y, 11, label, True), txt(50, y - 19, 13, value)]
+              lines += [
+                  "0.5 w 50 102 m 545 102 l S",
+                  txt(50, 81, 10, "Ni preuve de paiement ni reçu fiscal."),
+                  txt(50, 64, 10, "Aucune adhésion ni aucun don enregistré.")
+              ]
+              stream = "\n".join(lines).encode("ascii")
+              objs = [
+                  b"<< /Type /Catalog /Pages 2 0 R /Lang (fr-FR) >>",
+                  b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+                  b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /R 4 0 R /B 5 0 R >> >> /Contents 6 0 R >>",
+                  b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+                  b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
+                  b"<< /Length " + str(len(stream)).encode() + b" >>\nstream\n" + stream + b"\nendstream",
+              ]
+              data = bytearray(b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n")
+              offsets = []
+              for i, body in enumerate(objs, 1):
+                  offsets.append(len(data))
+                  data += f"{i} 0 obj\n".encode() + body + b"\nendobj\n"
+              start = len(data)
+              data += f"xref\n0 {len(objs)+1}\n0000000000 65535 f \n".encode()
+              for pos in offsets:
+                  data += f"{pos:010} 00000 n \n".encode()
+              data += f"trailer\n<< /Size {len(objs)+1} /Root 1 0 R >>\nstartxref\n{start}\n%%EOF\n".encode()
+              return bytes(data)
+          
+          common = [("Nom et prénom", "Camille Exemple"), ("Adresse", "1 rue de l'Exemple, 00000 Ville Exemple"),
+                    ("Courriel", "camille@example.invalid"), ("Date de saisie fictive", "16 décembre 2026")]
+          files = {
+              "bulletin-adhesion-test.pdf": pdf("Bulletin d’adhésion 2026", common + [
+                  ("Demande", "Nouvelle adhésion"), ("Cotisation déclarée", "20,00 EUR"),
+                  ("Moyen de paiement prévu", "Virement")]),
+              "bulletin-don-test.pdf": pdf("Bulletin de don 2026", common + [
+                  ("Type de don", "Don ponctuel"), ("Montant annoncé", "25,00 EUR"),
+                  ("Moyen de paiement prévu", "Chèque")])
+          }
+          if sys.argv[1:] == ["--dry-run"]:
+              for name, content in files.items():
+                  pathlib.Path(name).write_bytes(content)
+              print("Deux PDF fictifs générés ; aucun envoi.")
+              raise SystemExit(0)
+          
+          recipient = os.environ.get("TEST_BULLETINS_RECIPIENT", "").strip()
+          key = os.environ.get("BREVO_API_KEY", "").strip()
+          if not key or not re.fullmatch(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", recipient):
+              raise SystemExit("Configurer les secrets BREVO_API_KEY et TEST_BULLETINS_RECIPIENT.")
+          sender = "contact@meb-france.org"
+          payload = {
+              "sender": {"name": "Association MEB France", "email": sender},
+              "replyTo": {"email": sender},
+              "to": [{"email": recipient}],
+              "subject": "[TEST] Bulletins MEB France en PDF",
+              "textContent": "Ceci est un essai technique. Les deux bulletins ci-joints contiennent uniquement des données fictives. Aucun don ni aucune adhésion n’a été enregistré.",
+              "attachment": [{"name": name, "content": base64.b64encode(content).decode()} for name, content in files.items()]
+          }
+          req = urllib.request.Request("https://api.brevo.com/v3/smtp/email",
+              data=json.dumps(payload).encode(),
+              headers={"api-key": key, "Content-Type": "application/json", "Accept": "application/json"},
+              method="POST")
+          try:
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  if resp.status != 201 or not json.load(resp).get("messageId"):
+                      raise SystemExit("Réponse inattendue : vérifier Brevo avant toute relance.")
+          except urllib.error.HTTPError as error:
+              raise SystemExit(f"Brevo n’a pas confirmé le test (HTTP {error.code}). Vérifier avant toute relance.")
+          except (urllib.error.URLError, TimeoutError, ValueError):
+              raise SystemExit("Résultat incertain : vérifier Brevo avant toute relance.")
+          print("Brevo a accepté le mail test avec deux fichiers PDF.")
+          PY
