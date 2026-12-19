@@ -11,16 +11,16 @@ concurrency:
   group: meb-bulletins-pdf-test
   cancel-in-progress: false
 jobs:
-  test:
+  preview:
+    if: github.ref == 'refs/heads/main' && !inputs.send_test
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Générer les PDF fictifs et éventuellement envoyer le test
+      - name: Générer les PDF fictifs sans envoyer de mail
         env:
-          SEND_TEST: ${{ inputs.send_test }}
-          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
-          TEST_BULLETINS_RECIPIENT: ${{ secrets.TEST_BULLETINS_RECIPIENT }}
-        run: |
+          SEND_TEST: 'false'
+        shell: bash
+        run: &pdf_test |
           args=()
           if [ "$SEND_TEST" != true ]; then args+=(--dry-run); fi
           python3 - "${args[@]}" <<'PY'
@@ -90,8 +90,10 @@ jobs:
           
           recipient = os.environ.get("TEST_BULLETINS_RECIPIENT", "").strip()
           key = os.environ.get("BREVO_API_KEY", "").strip()
-          if not key or not re.fullmatch(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", recipient):
-              raise SystemExit("Configurer les secrets BREVO_API_KEY et TEST_BULLETINS_RECIPIENT.")
+          if not key:
+              raise SystemExit("Le secret BREVO_API_KEY est indisponible dans l’environnement GitHub du test.")
+          if not re.fullmatch(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", recipient):
+              raise SystemExit("Le secret TEST_BULLETINS_RECIPIENT est absent ou invalide.")
           sender = "contact@meb-france.org"
           payload = {
               "sender": {"name": "Association MEB France", "email": sender},
@@ -115,3 +117,17 @@ jobs:
               raise SystemExit("Résultat incertain : vérifier Brevo avant toute relance.")
           print("Brevo a accepté le mail test avec deux fichiers PDF.")
           PY
+
+  send:
+    if: github.ref == 'refs/heads/main' && inputs.send_test
+    runs-on: ubuntu-latest
+    environment: newsletter
+    timeout-minutes: 3
+    steps:
+      - name: Envoyer les deux PDF au seul destinataire de test
+        env:
+          SEND_TEST: 'true'
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          TEST_BULLETINS_RECIPIENT: ${{ secrets.TEST_BULLETINS_RECIPIENT }}
+        shell: bash
+        run: *pdf_test
