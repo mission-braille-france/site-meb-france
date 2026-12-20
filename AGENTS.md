@@ -8,7 +8,7 @@ Le site public est [meb-france.org](https://meb-france.org/). Son code se trouve
 
 La palette principale associe le violet profond, l’ivoire et l’or. L’accueil met en avant le titre « La MEB, au plus proche de vous », la phrase « Grandir dans la foi, partager et vivre la fraternité. » et la citation de Jean 17:21, avec sa référence et son crédit.
 
-Les bulletins de don et d’adhésion transmettent les réponses via Formspree après relecture. Le formulaire de contact permet l’envoi direct. Les bulletins servent à transmettre une demande d’adhésion ou une intention de don et ne déclenchent ni paiement ni prélèvement. Utiliser des réponses simulées lors des tests locaux et automatisés.
+Les bulletins de don et d’adhésion transmettent les réponses via Formspree après relecture. Le formulaire de contact permet l’envoi direct. Les cotisations et les dons se règlent uniquement par virement bancaire, sans choix de mode de paiement. Les bulletins servent à transmettre une demande d’adhésion ou une intention de don et ne déclenchent ni paiement ni prélèvement. Utiliser des réponses simulées lors des tests locaux et automatisés.
 
 Les statuts ont leur propre page, liée depuis les bulletins. La version fournie comporte des mentions à compléter et reste à valider par l’association. La brochure et le RIB sont téléchargeables en PDF.
 

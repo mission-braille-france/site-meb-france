@@ -72,7 +72,7 @@
     </div>
     <div class="radio-row">
       <input type="radio" name="type_don" id="type_don_regulier" value="Régulier" required="">
-      <label for="type_don_regulier">Régulier, par prélèvement automatique</label>
+      <label for="type_don_regulier">Régulier, par virement bancaire</label>
     </div>
   </fieldset>
 
@@ -109,50 +109,29 @@
 
   <h3>Modalités de règlement du don</h3>
 
-  <fieldset>
-    <legend>Je règle mon don par : (obligatoire)</legend>
-    <div class="radio-row" data-one-off-payment="">
-      <input type="radio" name="paiement_don" id="paiement_cheque" value="Chèque" required="">
-      <label for="paiement_cheque">Chèque, à libeller à l’ordre de la MEB France</label>
-    </div>
-    <div class="radio-row" data-one-off-payment="">
-      <input type="radio" name="paiement_don" id="paiement_virement" value="Virement" required="">
-      <label for="paiement_virement">Virement bancaire</label>
-    </div>
-    <div class="radio-row">
-      <input type="radio" name="paiement_don" id="paiement_prelevement" value="Prélèvement automatique" required="">
-      <label for="paiement_prelevement">Prélèvement automatique</label>
-    </div>
-  </fieldset>
-
-  <div id="virement-don-block" class="conditional" hidden="">
-    <p class="hint">Virement à effectuer sur le compte de l’association MEB France :</p>
+  <div id="virement-don-block">
+    <p>Les dons se règlent uniquement par virement bancaire. Pour un don régulier, vous pouvez programmer un virement auprès de votre banque.</p>
     <p><strong>Titulaire du compte :</strong> ASSOCIATION MEB FRANCE</p>
     <p><strong>IBAN :</strong> FR76 1027 8060 3700 0209 9040 144</p>
     <p><strong>BIC :</strong> CMCIFR2A</p>
   </div>
 
-  <div id="prelevement-block" class="conditional" hidden="">
+  <div id="periodicite-virement-block" class="conditional" hidden="">
     <fieldset>
-      <legend>Périodicité du prélèvement automatique :</legend>
+      <legend>Périodicité du virement régulier :</legend>
       <div class="radio-row">
-        <input type="radio" name="periodicite_prelevement" id="periodicite_mensuelle" value="Mensuelle">
+        <input type="radio" name="periodicite_virement" id="periodicite_mensuelle" value="Mensuelle">
         <label for="periodicite_mensuelle">Mensuelle</label>
       </div>
       <div class="radio-row">
-        <input type="radio" name="periodicite_prelevement" id="periodicite_trimestrielle" value="Trimestrielle">
+        <input type="radio" name="periodicite_virement" id="periodicite_trimestrielle" value="Trimestrielle">
         <label for="periodicite_trimestrielle">Trimestrielle</label>
       </div>
       <div class="radio-row">
-        <input type="radio" name="periodicite_prelevement" id="periodicite_annuelle" value="Annuelle">
+        <input type="radio" name="periodicite_virement" id="periodicite_annuelle" value="Annuelle">
         <label for="periodicite_annuelle">Annuelle</label>
       </div>
     </fieldset>
-
-    <h3>Suite de votre demande</h3>
-    <p class="hint">L’association vous contactera pour organiser le prélèvement. Aucune coordonnée bancaire ne vous est demandée ici.</p>
-    
-    
   </div>
 
   <fieldset>

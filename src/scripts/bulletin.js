@@ -54,25 +54,13 @@ export function setupBulletin(root) {
   function sync() {
     if (kind === 'adhesion') {
       block('nouvel-adherent-block', radio('statut_adherent') === 'Oui', ['engagement_principes', 'engagement_statuts']);
-      block('virement-adhesion-block', radio('paiement_adhesion') === 'Virement');
     } else if (kind === 'don') {
       const regular = radio('type_don') === 'Régulier';
       const once = radio('type_don') === 'Ponctuel';
       block('ponctuel-block', once, ['montant_ponctuel']);
       block('regulier-block', regular, ['montant_10', 'montant_20', 'montant_autre']);
       block('montant-autre-block', regular && radio('montant_regulier') === 'Autre', ['montant_regulier_autre']);
-      root.querySelectorAll('[data-one-off-payment]').forEach(row => {
-        row.hidden = regular;
-        row.querySelector('input').disabled = regular;
-        if (regular) row.querySelector('input').checked = false;
-      });
-      const debit = field('paiement_prelevement');
-      debit.closest('.radio-row').hidden = once;
-      debit.disabled = once;
-      if (regular) debit.checked = true;
-      if (once) debit.checked = false;
-      block('virement-don-block', radio('paiement_don') === 'Virement');
-      block('prelevement-block', regular, ['periodicite_mensuelle', 'periodicite_trimestrielle', 'periodicite_annuelle']);
+      block('periodicite-virement-block', regular, ['periodicite_mensuelle', 'periodicite_trimestrielle', 'periodicite_annuelle']);
     }
     // Corriger une erreur doit aussi effacer son ancien état programmatique.
     fields.forEach(input => {
@@ -135,6 +123,7 @@ export function setupBulletin(root) {
       }
     });
     if (kind === 'adhesion') items.push(['Cotisation statutaire 2026 (minimum de base)', '20 euros']);
+    if (!contact) items.push(['Mode de règlement', 'Virement bancaire']);
     return items;
   }
   form.addEventListener('input', sync);
@@ -205,7 +194,10 @@ export function setupBulletin(root) {
         const payload = new window.FormData(form);
         payload.delete('don_iban');
         payload.delete('don_bic');
-        if (!contact) payload.set('bulletin', kind === 'adhesion' ? 'Adhésion 2026' : 'Don 2026');
+        if (!contact) {
+          payload.set('bulletin', kind === 'adhesion' ? 'Adhésion 2026' : 'Don 2026');
+          payload.set(kind === 'adhesion' ? 'paiement_adhesion' : 'paiement_don', 'Virement');
+        }
         const response = await window.fetch(endpoint, {
           method: 'POST', body: payload, headers: { Accept: 'application/json' },
           signal: AbortSignal.timeout(15000)

@@ -35,16 +35,20 @@ function submit(window, form) {
   form.dispatchEvent(event);
   assert(event.defaultPrevented, 'Aucune soumission réseau');
 }
-for (const [kind, file, online] of [
+for (const [kind, file, online, regular] of [
   ['adhesion', 'nous-soutenir/adhesion-2026/index.html'],
   ['don', 'nous-soutenir/don-2026/index.html'],
-  ['don', 'nous-soutenir/don-2026/index.html', true]
+  ['adhesion', 'nous-soutenir/adhesion-2026/index.html', true],
+  ['don', 'nous-soutenir/don-2026/index.html', true],
+  ['don', 'nous-soutenir/don-2026/index.html', true, true]
 ]) {
   const { window, doc, get, requests } = open(file, '', online);
   const form = doc.querySelector('form.bulletin-form');
   assert.equal(doc.querySelector('a[href="../../statuts/index.html"]').textContent, 'Lire les statuts de MEB France');
   assert(doc.querySelector('a[href="../../documents/rib-meb-france.pdf"][download]'));
   assert(!form.hidden, file);
+  assert.match(form.textContent, /uniquement par virement bancaire/);
+  assert(!get('paiement_cheque') && !get('paiement_prelevement') && !get('paiement_virement'));
   assert(!form.querySelector('button[type="submit"]').disabled);
   submit(window, form);
   assert(!doc.querySelector('.form-errors').hidden, file);
@@ -57,7 +61,6 @@ for (const [kind, file, online] of [
   })) get(id).value = value;
   if (kind === 'adhesion') {
     get('statut_oui').checked = true;
-    get('paiement_virement').checked = true;
     submit(window, form);
     assert(!get('nouvel-adherent-block').hidden);
     assert(!doc.querySelector('.form-errors').hidden);
@@ -65,18 +68,23 @@ for (const [kind, file, online] of [
     get('engagement_statuts').checked = true;
   } else {
     get('type_don_ponctuel').checked = true;
-    get('paiement_virement').checked = true;
     get('recu_non').checked = true;
     get('montant_ponctuel').value = '0';
     submit(window, form);
     assert(!doc.querySelector('.form-errors').hidden);
     get('montant_ponctuel').value = '20,50';
+    if (regular) {
+      get('type_don_regulier').checked = true;
+      get('montant_20').checked = true;
+      get('periodicite_mensuelle').checked = true;
+    }
   }
   submit(window, form);
   assert(!doc.querySelector('.bulletin-summary').hidden, `${file}: ${doc.querySelector('.form-errors').textContent}`);
   assert.equal(doc.activeElement, doc.querySelector('.summary-heading'));
   assert.match(doc.querySelector('.summary-content').textContent, /Camille Exemple/);
-  if (kind === 'don') assert.match(doc.querySelector('.summary-content').textContent, /20,50 euros/);
+  assert.match(doc.querySelector('.summary-content').textContent, /Mode de règlementVirement bancaire/);
+  if (kind === 'don') assert.match(doc.querySelector('.summary-content').textContent, regular ? /virement régulier.*Mensuelle/i : /20,50 euros/);
   doc.querySelector('[data-edit]').click();
   assert(!form.hidden);
   assert.equal(get('prenom').value, 'Camille');
@@ -94,6 +102,10 @@ for (const [kind, file, online] of [
     assert.equal(requests[1].options.method, 'POST');
     assert.equal(requests[1].options.body.get('email'), 'test@example.invalid');
     assert(!requests[1].options.body.has('don_iban'));
+    const payload = requests[1].options.body;
+    assert.equal(payload.get(kind === 'adhesion' ? 'paiement_adhesion' : 'paiement_don'), 'Virement');
+    assert.equal(payload.get('periodicite_virement'), regular ? 'Mensuelle' : null);
+    assert(!payload.has('periodicite_prelevement'));
   }
   assert.equal(doc.activeElement.textContent, online ? 'Bulletin envoyé' : 'Simulation terminée');
   assert.equal(get('don_iban'), null);
