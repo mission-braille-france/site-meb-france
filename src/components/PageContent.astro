@@ -1,6 +1,7 @@
 ---
 import Bulletin from './Bulletin.astro';
 import Newsletter from './Newsletter.astro';
+import DailyVerse from './DailyVerse.astro';
 import type { CollectionEntry } from 'astro:content';
 import { withBase } from '../lib/url';
 import { pagePath, privacyPageSlug, visiblePages } from '../lib/content';
@@ -39,6 +40,7 @@ const { title, lead, scripture } = page.data;
   </figure>}
   {lead && <p class="lead">{lead}</p>}
 </div>
+{isHome && <DailyVerse />}
 <div class="prose">
   {linkToNewsletterForm && <p><a class="button" href={withBase('/#inscription-newsletter')}>S’inscrire à la lettre d’information</a></p>}
   <Content />
