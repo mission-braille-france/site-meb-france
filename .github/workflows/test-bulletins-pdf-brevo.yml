@@ -89,9 +89,9 @@ jobs:
               raise SystemExit(0)
           
           recipient = os.environ.get("TEST_BULLETINS_RECIPIENT", "").strip()
-          key = os.environ.get("BREVO_API_KEY", "").strip()
+          key = os.environ.get("BREVO_BULLETINS_API_KEY", "").strip()
           if not key:
-              raise SystemExit("Le secret BREVO_API_KEY est indisponible dans l’environnement GitHub du test.")
+              raise SystemExit("Le secret BREVO_BULLETINS_API_KEY est indisponible dans l’environnement GitHub du test.")
           if not re.fullmatch(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", recipient):
               raise SystemExit("Le secret TEST_BULLETINS_RECIPIENT est absent ou invalide.")
           sender = "contact@meb-france.org"
@@ -127,7 +127,7 @@ jobs:
       - name: Envoyer les deux PDF au seul destinataire de test
         env:
           SEND_TEST: 'true'
-          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BREVO_BULLETINS_API_KEY: ${{ secrets.BREVO_BULLETINS_API_KEY }}
           TEST_BULLETINS_RECIPIENT: ${{ secrets.TEST_BULLETINS_RECIPIENT }}
         shell: bash
         run: *pdf_test
